@@ -3,9 +3,3 @@ allowBuilds:
 onlyBuiltDependencies:
   - '@parcel/watcher'
   - esbuild
-overrides:
-  cross-spawn@>=7.0.0 <7.1.1: ^7.1.1
-  immutable@>=5.0.0-beta.1 <5.1.8: ^5.1.8
-  picomatch@<2.3.2: ^2.3.2
-  semver@>=7.0.0 <7.8.6: ^7.8.6
-  source-map-js@>=1.0.0 <1.2.2: ^1.2.2

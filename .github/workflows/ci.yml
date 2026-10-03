@@ -34,23 +34,21 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v7
         with:
-          node-version: 24
-          cache: "pnpm"
+          node-version: 26
 
-      - name: Install pnpm
-        run: npm i -g pnpm --no-fund
-
-      - name: Install dependencies and fail if an update is needed
-        run: pnpm i
+      - name: Install dependencies
+        run: |
+          corepack enable
+          pnpm i
 
       - name: Typecheck
-        run: npm run typecheck
+        run: pnpm typecheck
 
       - name: Unit tests
-        run: npm run test
+        run: pnpm test
 
       - name: Build
-        run: npm run build
+        run: pnpm build
 
       # https://github.com/actions/upload-pages-artifact
       - name: Upload artifact
@@ -61,4 +59,4 @@ jobs:
       # https://github.com/actions/deploy-pages
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

@@ -1,5 +1,7 @@
 allowBuilds:
   '@parcel/watcher': true
+minimumReleaseAgeExclude:
+  - sass@2.2.0
 onlyBuiltDependencies:
   - '@parcel/watcher'
   - esbuild

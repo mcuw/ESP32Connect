@@ -4402,7 +4402,7 @@ const resourceLinks = computed(() => [
   },
   {
     title: t('resources.getHelp'),
-    href: 'https://github.com/thelastoutpostworkshop/ESPConnect',
+    href: 'https://github.com/mcuw/ESPConnect',
     icon: 'mdi-lifebuoy',
   },
   {

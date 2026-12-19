@@ -1,7 +1,7 @@
 # ESPConnect
 
 <a href="https://www.buymeacoffee.com/vuongngo" target="_blank" rel="noopener">
-  <img src="https://www.buymeacoffee.com/assets/img/custom_images/white_img.png" alt="Buy MCUW A Coffee">
+  <img src="https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png" alt="Buy MCUW A Coffee">
 </a>
 
 This is a fork from [thelastoutpostworkshop](https://github.com/thelastoutpostworkshop), see based project and credits to [thelastoutpostworkshop/ESPConnect](https://github.com/thelastoutpostworkshop/ESPConnect).

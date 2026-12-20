@@ -7707,6 +7707,7 @@ onBeforeUnmount(() => {
   align-items: center;
   flex-wrap: wrap;
   gap: 16px;
+  margin-inline-start: 16px;
 }
 
 .status-button {

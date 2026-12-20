@@ -1,7 +1,7 @@
 diff --git a/node_modules/tasmota-webserial-esptool/dist/esp_loader.js b/node_modules/tasmota-webserial-esptool/dist/esp_loader.js
 --- a/node_modules/tasmota-webserial-esptool/dist/esp_loader.js
 +++ b/node_modules/tasmota-webserial-esptool/dist/esp_loader.js
-@@ -581,7 +581,12 @@
+@@ -681,7 +681,12 @@
          if (revision && revision === 302) {
              const efuseValue = await this.readRegister(ESP32P4_EFUSE_RD_REPEAT_DATA1_REG);
              if (efuseValue & ESP32P4_EFUSE_DOWNLOAD_MODE_XPD_ON_MASK) {

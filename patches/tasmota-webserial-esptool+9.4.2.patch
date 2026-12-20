@@ -1,0 +1,17 @@
+diff --git a/node_modules/tasmota-webserial-esptool/dist/esp_loader.js b/node_modules/tasmota-webserial-esptool/dist/esp_loader.js
+--- a/node_modules/tasmota-webserial-esptool/dist/esp_loader.js
++++ b/node_modules/tasmota-webserial-esptool/dist/esp_loader.js
+@@ -581,7 +581,12 @@
+         if (revision && revision === 302) {
+             const efuseValue = await this.readRegister(ESP32P4_EFUSE_RD_REPEAT_DATA1_REG);
+             if (efuseValue & ESP32P4_EFUSE_DOWNLOAD_MODE_XPD_ON_MASK) {
+-                await this.writeRegister(ESP32P4_PMU_DATE_REG, 0);
++                // Release only the ROM force-on bits; preserve unrelated PMU bits
++                // (matches Espressif esptool power_on_flash()).
++                const pmuDate = await this.readRegister(ESP32P4_PMU_DATE_REG);
++                if ((pmuDate & 3) === 3) {
++                    await this.writeRegister(ESP32P4_PMU_DATE_REG, pmuDate & ~3);
++                }
+                 return;
+             }
+         }

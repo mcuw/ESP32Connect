@@ -5,6 +5,11 @@ import { CHIP_FAMILY_ESP32P4, CHIP_FAMILY_ESP32S3 } from 'tasmota-webserial-espt
 import { getStubCode } from 'tasmota-webserial-esptool/dist/stubs/index.js';
 import { P4CompatibleLoader } from '../src/services/p4CompatibleLoader';
 
+vi.mock('tasmota-webserial-esptool', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('tasmota-webserial-esptool')>()),
+  sleep: vi.fn().mockResolvedValue(undefined),
+}));
+
 function setup(revision = 302, vendor = 0x1a86) {
   const signals = vi.fn().mockResolvedValue(undefined);
   const port = {
@@ -16,7 +21,6 @@ function setup(revision = 302, vendor = 0x1a86) {
   loader.chipFamily = CHIP_FAMILY_ESP32P4;
   loader.chipRevision = revision;
   loader.connected = true;
-  vi.spyOn(loader, 'sleep').mockResolvedValue(undefined);
   const flush = vi.spyOn(loader, 'flushSerialBuffers').mockResolvedValue(undefined);
   const sync = vi.spyOn(loader, 'sync').mockResolvedValue(true);
   const power = vi.spyOn(loader, 'powerOnFlash').mockResolvedValue(undefined);
@@ -112,17 +116,16 @@ describe('P4 revision 3.2 UnixTight fallback', () => {
   });
 });
 
-describe('P4 stub backport', () => {
-  it('selects the pinned upstream stub only for revision 3.2', async () => {
-    // SHA-256 of decoded upstream text at commit 16624ad (not the JSON formatting).
-    const current = await getStubCode(CHIP_FAMILY_ESP32P4, 302);
-    expect(createHash('sha256').update(Uint8Array.from(current!.text)).digest('hex'))
-      .toBe('994233fd1966e1c3175445bebf5c6c6f2862d77b22ce7451466e0f5dc36b1f9b');
-    for (const revision of [300, 301, 303]) {
-      const previous = await getStubCode(CHIP_FAMILY_ESP32P4, revision);
-      expect(createHash('sha256').update(Uint8Array.from(previous!.text)).digest('hex'))
-        .toBe('dde6e950e0fabf297497b781331b204d3eb355b1b5e733b62587585b98f0248e');
+describe('P4 stub selection and flash read', () => {
+  const digest = (stub: Awaited<ReturnType<typeof getStubCode>>) =>
+    createHash('sha256').update(Uint8Array.from(stub!.text)).digest('hex');
+
+  it('uses one stub for all revision 3.x chips and a separate one for older revisions', async () => {
+    const rev3 = digest(await getStubCode(CHIP_FAMILY_ESP32P4, 300));
+    for (const revision of [301, 302, 303]) {
+      expect(digest(await getStubCode(CHIP_FAMILY_ESP32P4, revision))).toBe(rev3);
     }
+    expect(digest(await getStubCode(CHIP_FAMILY_ESP32P4, 100))).not.toBe(rev3);
   });
 
   it.each([301, 302])('reads flash and acknowledges every packet (revision %i)', async revision => {
@@ -135,7 +138,7 @@ describe('P4 stub backport', () => {
     const data = await loader.readFlash(0, 8192);
     expect(data).toEqual(Uint8Array.from([...packet, ...packet]));
     const request = Uint8Array.from(command.mock.calls[0]![1]!);
-    expect(new DataView(request.buffer).getUint32(12, true)).toBe(revision === 302 ? 64 : 1024);
+    expect(new DataView(request.buffer).getUint32(12, true)).toBe(64);
     expect(ack.mock.calls).toEqual([
       [[0xc0, 0, 0x10, 0, 0, 0xc0]],
       [[0xc0, 0, 0x20, 0, 0, 0xc0]],

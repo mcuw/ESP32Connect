@@ -189,8 +189,8 @@ importers:
         specifier: ^7.4.47
         version: 7.4.47
       tasmota-webserial-esptool:
-        specifier: 7.3.10
-        version: 7.3.10
+        specifier: 9.4.2
+        version: 9.4.2
       vue:
         specifier: ^3.5.48
         version: 3.5.48(typescript@6.0.3)
@@ -1024,8 +1024,8 @@ packages:
     resolution: {integrity: sha512-qpCAvRl9stuOHveKsn7HncJRvv501qIacKzQlO/+Lwxc9+0q2wLyv4Dfvt80/DPn2pqOBsJdDiogXGR9+OvwRw==}
     engines: {node: '>=8'}
 
-  tasmota-webserial-esptool@7.3.10:
-    resolution: {integrity: sha512-MDcHphkQOpLTLw5hCcilvOtHzJtcVOoERHEYrf3Y4M9SXE9dKR4AbmVnzNGpQ/T5gGdIZ8UfiMVpMu0ni9epzQ==}
+  tasmota-webserial-esptool@9.4.2:
+    resolution: {integrity: sha512-kEGEJ5C5I8MQysqvkk63RaoClpRXdpt6fF9o5l1U1Pioty9wodtT11ms08N3DpX4zF+Fw/SyuAfU+JDjDR466w==}
 
   tinybench@6.2.5:
     resolution: {integrity: sha512-b/8GRMdnY4cqkfCLyaFpTGIv1qwfi3oT0mWaepwT++6Z/ZrYehNfZZ2JDKVLKGhNoEkS3IIB1ELtCT0XS5DtOA==}
@@ -1899,7 +1899,7 @@ snapshots:
     dependencies:
       has-flag: 4.0.0
 
-  tasmota-webserial-esptool@7.3.10:
+  tasmota-webserial-esptool@9.4.2:
     dependencies:
       pako: 2.2.0
       tslib: 2.9.1

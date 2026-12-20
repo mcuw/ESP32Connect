@@ -1,4 +1,4 @@
-import { ESPLoader } from 'tasmota-webserial-esptool';
+import { ESPLoader, sleep } from 'tasmota-webserial-esptool';
 import { CHIP_FAMILY_ESP32P4, USB_JTAG_SERIAL_PID } from 'tasmota-webserial-esptool/dist/const.js';
 
 // Keep the initial reset unchanged: the chip is identified only after ROM sync.
@@ -17,12 +17,12 @@ export class P4CompatibleLoader extends ESPLoader {
     await this.setDTRandRTS(true, true);
     await this.setDTRandRTS(false, false);
     await this.setDTRandRTS(false, true);
-    await this.sleep(100);
+    await sleep(100);
     await this.setDTRandRTS(true, false);
-    await this.sleep(50);
+    await sleep(50);
     await this.setDTRandRTS(false, false);
     await this.setDTR(false);
-    await this.sleep(200);
+    await sleep(200);
   }
 
   override async runStub(skipFlashDetection = false) {

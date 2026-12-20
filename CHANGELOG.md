@@ -17,7 +17,6 @@ This desktop release includes the ESPImageServer Maker Tool and device connectio
 ### Improvement
 - Added ESPImageServer to Maker Tools with a preview, a link to its repository, and a video tutorial.
 
-## 1.1.24
 ### Fixed
 - Extended ESP synchronization errors now show manual boot-mode guidance during connection and return to maintenance mode ([issue #178](https://github.com/thelastoutpostworkshop/ESPConnect/issues/178)).
 - Verify device communication before reporting "Connected" or "Ready to flash", preventing false success after communication or recovery failures while allowing responsive boards with blank flash or partition-read errors to connect ([issue #178](https://github.com/thelastoutpostworkshop/ESPConnect/issues/178)).

@@ -29,6 +29,7 @@ ESPConnect is a browser-based control center for ESP32- and ESP8266-class boards
 - soft fork - sync'ed updates from the original project [thelastoutpostworkshop/ESPConnect](https://github.com/thelastoutpostworkshop/ESPConnect)
 - updated package versions
 - frequently package audit (`pnpm audit`)
+- migrated to tasmota-webserial-esptool v9.5
 
 ### Device & flash awareness
 - **Device Info tab** – live summary of chip family, revision, MAC address, flash size, crystal frequency, capabilities, and curated fact groups. A “No device connected” card appears automatically when nothing is attached.  

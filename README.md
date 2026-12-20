@@ -28,7 +28,7 @@ ESPConnect is a browser-based control center for ESP32- and ESP8266-class boards
 - use `pnpm` package manager
 - soft fork - sync'ed updates from the original project [thelastoutpostworkshop/ESPConnect](https://github.com/thelastoutpostworkshop/ESPConnect)
 - updated package versions
-- regulare package audit (`pnpm audit`)
+- frequently package audit (`pnpm audit`)
 
 ### Device & flash awareness
 - **Device Info tab** – live summary of chip family, revision, MAC address, flash size, crystal frequency, capabilities, and curated fact groups. A “No device connected” card appears automatically when nothing is attached.  

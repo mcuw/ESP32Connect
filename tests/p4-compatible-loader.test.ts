@@ -133,12 +133,18 @@ describe('P4 stub selection and flash read', () => {
     loader.IS_STUB = true;
     const command = vi.spyOn(loader, 'checkCommand').mockResolvedValue([0, []]);
     const packet = Array.from({ length: 4096 }, (_, i) => i % 256);
-    vi.spyOn(loader, 'readPacket').mockResolvedValue(packet);
+    // The stub sends the chunk's MD5 digest after the data packets.
+    const md5 = Array.from(createHash('md5').update(Uint8Array.from([...packet, ...packet])).digest());
+    vi.spyOn(loader, 'readPacket')
+      .mockResolvedValueOnce(packet)
+      .mockResolvedValueOnce(packet)
+      .mockResolvedValueOnce(md5);
     const ack = vi.spyOn(loader, 'writeToStream').mockResolvedValue(undefined);
     const data = await loader.readFlash(0, 8192);
     expect(data).toEqual(Uint8Array.from([...packet, ...packet]));
     const request = Uint8Array.from(command.mock.calls[0]![1]!);
-    expect(new DataView(request.buffer).getUint32(12, true)).toBe(64);
+    // 4th parameter is max_unacked_packets: floor(maxInFlight 8190 / blockSize 4095).
+    expect(new DataView(request.buffer).getUint32(12, true)).toBe(2);
     expect(ack.mock.calls).toEqual([
       [[0xc0, 0, 0x10, 0, 0, 0xc0]],
       [[0xc0, 0, 0x20, 0, 0, 0xc0]],

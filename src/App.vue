@@ -719,6 +719,7 @@ import { getLanguage, setLanguage, supportedLocales, SupportedLocale } from './p
 import { readPartitionTable, probePartitionTableOffset } from './utils/partitions';
 import { detectActiveOtaSlot } from './utils/ota';
 import type { ESPLoader } from 'tasmota-webserial-esptool';
+import { sleep } from 'tasmota-webserial-esptool';
 import { createEsptoolClient, requestSerialPort, type CompatibleTransport, type EsptoolClient, type StatusPayload } from './services/esptoolClient';
 import {
   SPIFFS_AUDIO_EXTENSIONS,
@@ -4512,7 +4513,7 @@ async function setConnectionBaud(targetBaud: string | number, options: SetBaudOp
       }
       await runLoaderOperation(async () => {
         await loaderInstance.setBaudrate(parsed);
-        await loaderInstance.sleep(300); // Fix needed for Native USB (0x1001), otherwise an error is raised
+        await sleep(300); // Fix needed for Native USB (0x1001), otherwise an error is raised
       });
       if (transport.value) {
         transport.value.baudrate = parsed;

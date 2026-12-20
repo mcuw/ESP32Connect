@@ -27,12 +27,12 @@ function setup(revision = 302, efuse = 0, date = 0) {
 afterEach(() => vi.restoreAllMocks());
 
 describe("ESP32-P4 revision 3.2 power backport", () => {
-  it.each([301, 302])("powers flash when ROM has not done so (revision %i)", async revision => {
+  it.each([301, 302, 303])("powers flash when ROM has not done so (revision %i)", async revision => {
     const { loader, read, write } = setup(revision);
     await loader.powerOnFlash();
     expect(write).toHaveBeenCalledWith(PAD_POWER, 1);
     expect(write).toHaveBeenCalledWith(PMU_DATE, 3);
-    if (revision === 301) expect(read).not.toHaveBeenCalledWith(EFUSE);
+    if (revision !== 302) expect(read).not.toHaveBeenCalledWith(EFUSE);
   });
 
   it("releases ROM force-on bits without overwriting other PMU bits", async () => {
@@ -47,7 +47,7 @@ describe("ESP32-P4 revision 3.2 power backport", () => {
     expect(write).not.toHaveBeenCalled();
   });
 
-  it.each([100, 300, 303])("leaves other P4 revisions untouched (%i)", async revision => {
+  it.each([100, 300])("leaves pre-ECO6 P4 revisions untouched (%i)", async revision => {
     const { loader, read, write } = setup(revision);
     await loader.powerOnFlash();
     expect(read).not.toHaveBeenCalled();
